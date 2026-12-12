@@ -145,7 +145,8 @@ receiveDisplayEnd.addEventListener('submit', async event => {
     const confirmation = readMeetingDisplayEnd(await file.text());
     if (displayEndFile.files[0] !== file) return;
     const closed = registerMeetingDisplayEnd(site, confirmation);
-    displayEndResult.textContent = `已登记 ${meetingPoints[closed.point]} 公示撤下 · ${closed.id}。`;
+    displayEndResult.textContent = `已登记 ${meetingPoints[closed.point]} 公示撤下 · 材料 ${closed.id}`
+      + `${closed.screenId ? ` · 原屏 ${closed.screenId}` : ''} · 撤下时间 ${closed.removedAt}。`;
   } catch (error) {
     if (displayEndFile.files[0] === file) displayEndResult.textContent = error.message;
   }

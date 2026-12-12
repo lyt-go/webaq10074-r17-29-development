@@ -9,19 +9,22 @@
 <body>
   <main>
     <h1>站点会合公示屏</h1>
+    <p id="display-screen-id"></p>
     <section aria-label="正在公示的接驳指引">
       <h2 id="display-point" hidden></h2>
       <article id="display-notice" aria-label="当班正式指引"></article>
       <ol id="display-directions" aria-label="到达会合点的步行指引"></ol>
       <p id="display-site"></p>
-      <output id="display-status" role="status">等候本站经办人开启公示。</output>
+      <output id="display-status" role="status">待准备：请选入本站当班公示屏材料。</output>
     </section>
     <section aria-label="公示屏办理">
       <label>当班公示屏材料 <input id="display-file" type="file" accept=".json,application/json"></label>
       <button id="display-start" type="button" disabled>开启公示</button>
+      <button id="display-resume" type="button" hidden>接班恢复开屏</button>
       <button id="display-stop" type="button" disabled>撤下此屏公示</button>
-      <button id="display-download-end" type="button" disabled>下载撤下确认</button>
       <output id="display-operator-status" role="status"></output>
+      <label>本屏撤下记录 <select id="display-end-records" hidden></select></label>
+      <button id="display-download-end" type="button" disabled>下载撤下确认</button>
     </section>
   </main>
   <script type="module" src="./site-shuttle-display.js"></script>
